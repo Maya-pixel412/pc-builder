@@ -34,68 +34,129 @@ export default function Auth({ onLogin }) {
     if (error) setMessage(error.message);
     else setMessage("Check your email for reset link!");
   };
+
   return (
+    // Overlay - soft dark + blur, not solid blue
     <div
       style={{
-        maxWidth: "280px",
-        margin: "0 auto 12px",
-        background: "#1e1e1e",
-        padding: "12px",
-        borderRadius: "10px",
-        textAlign: "center",
-        color: "white",
+        position: "fixed",
+        inset: 0,
+        background: "rgba(15, 10, 30, 0.6)",
+        backdropFilter: "blur(6px)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        zIndex: 50,
+        padding: "16px",
       }}
     >
-      <h2>Login</h2>
-      <input
-        type="email"
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
+      {/* Card - white, rounded, clean */}
+      <div
         style={{
           width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
+          maxWidth: "380px",
+          background: "white",
+          padding: "28px",
+          borderRadius: "16px",
+          boxShadow: "0 20px 50px rgba(0,0,0,0.25)",
+          textAlign: "center",
+          color: "#111",
           boxSizing: "border-box",
         }}
-      />
-      <input
-        type="password"
-        placeholder="Password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-        style={{
-          width: "100%",
-          padding: "10px",
-          marginBottom: "10px",
-          boxSizing: "border-box",
-        }}
-      />
-      <button
-        onClick={handleAuth}
-        style={{ width: "100%", padding: "10px", boxSizing: "border-box" }}
       >
-        {isSignUp ? "Create Account" : "Login"}
-      </button>
-      <button
-        onClick={handleForgot}
-        style={{
-          background: "none",
-          border: "none",
-          color: "#4da3ff",
-          cursor: "pointer",
-          marginTop: "10px",
-        }}
-      >
-        Forgot Password?
-      </button>
-      <p
-        onClick={() => setIsSignUp(!isSignUp)}
-        style={{ cursor: "pointer", color: "#4da3ff" }}
-      >
-        {isSignUp ? "Already have account? Login" : "No account? Create one"}
-      </p>
-      {message && <p>{message}</p>}
+        <h2 style={{ fontSize: "22px", fontWeight: "700", margin: "0 0 6px" }}>
+          {isSignUp ? "Create Account" : "Welcome Back"}
+        </h2>
+        <p style={{ color: "#666", fontSize: "13px", margin: "0 0 20px" }}>
+          {isSignUp
+            ? "Sign up to save your PC builds"
+            : "Log in to continue building your PC"}
+        </p>
+
+        <input
+          type="email"
+          placeholder="Email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginBottom: "12px",
+            borderRadius: "10px",
+            border: "1px solid #e5e5e5",
+            boxSizing: "border-box",
+            outline: "none",
+            fontSize: "14px",
+          }}
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+          style={{
+            width: "100%",
+            padding: "12px",
+            marginBottom: "16px",
+            borderRadius: "10px",
+            border: "1px solid #e5e5e5",
+            boxSizing: "border-box",
+            outline: "none",
+            fontSize: "14px",
+          }}
+        />
+
+        <button
+          onClick={handleAuth}
+          style={{
+            width: "100%",
+            padding: "12px",
+            border: "none",
+            borderRadius: "10px",
+            color: "white",
+            fontWeight: "600",
+            fontSize: "14px",
+            cursor: "pointer",
+            background: "linear-gradient(90deg, #ec4899, #8b5cf6)",
+          }}
+        >
+          {isSignUp ? "Create Account" : "Login"}
+        </button>
+
+        <button
+          onClick={handleForgot}
+          style={{
+            background: "none",
+            border: "none",
+            color: "#8b5cf6",
+            cursor: "pointer",
+            marginTop: "12px",
+            fontSize: "13px",
+          }}
+        >
+          Forgot Password?
+        </button>
+
+        <p
+          onClick={() => setIsSignUp(!isSignUp)}
+          style={{
+            cursor: "pointer",
+            color: "#ec4899",
+            fontSize: "13px",
+            fontWeight: "600",
+            marginTop: "14px",
+          }}
+        >
+          {isSignUp ? "Already have account? Login" : "No account? Create one"}
+        </p>
+
+        {message && (
+          <p style={{ fontSize: "13px", color: "#333", marginTop: "10px" }}>
+            {message}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
