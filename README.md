@@ -1,16 +1,22 @@
-# React + Vite
+# PC Builder - Fullstack | Maya
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+E-commerce tool to build a custom PC with real price calculation.
 
-Currently, two official plugins are available:
+### Live Demo - Updated
+https://pc-builder-coral.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### Features - Updated 2026
+- Create Account / Login
+- Forgot Password
+- Saved Builds
+- Price Calculation
+- Responsive - Works on Phone + Desktop
 
-## React Compiler
+### Tech
+React, Vite, JavaScript, HTML, CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### How to Run
+npm install
+npm run dev
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Built by Maya - Portfolio: https://maya-pixel412.github.io/
